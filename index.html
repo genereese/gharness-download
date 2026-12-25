@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gHarness 3 Downloads</title>
+<style>
+  :root { --bg:#0d1020; --card:#171b33; --line:#2b3260; --text:#eef1fa; --dim:#8f98bd; --a:#5ef2c4; --b:#62c6ff; --c:#b794ff; --d:#ff7fd0; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui, "Segoe UI", sans-serif; color:var(--text); background:
+    radial-gradient(900px 500px at 10% -10%, #1d2a5a 0%, transparent 60%),
+    radial-gradient(800px 500px at 100% 0%, #3a1f63 0%, transparent 55%), var(--bg); min-height:100vh; }
+  main { max-width: 880px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 44px; margin: 0 0 6px; letter-spacing:-.5px;
+    background: linear-gradient(90deg, var(--a), var(--b), var(--c), var(--d), var(--a)); background-size: 300% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent; animation: flow 9s linear infinite; }
+  @keyframes flow { to { background-position: 300% 0; } }
+  .sub { color: var(--dim); margin: 0 0 28px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:16px; }
+  .card { display:block; text-decoration:none; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px;
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+  .card:hover, .card:focus-visible { transform: translateY(-3px); border-color: var(--b); box-shadow: 0 10px 30px #0008; outline: none; }
+  .card.yours { border-color: var(--a); box-shadow: 0 0 0 1px var(--a) inset; }
+  .os { font-weight: 700; font-size: 19px; }
+  .cpu { color: var(--dim); font-size: 14px; }
+  .tag { display:inline-block; font-size:12px; font-weight:700; color:#06281f; background:var(--a); border-radius:999px; padding:1px 9px; margin-left:8px; vertical-align: 2px; }
+  .get { margin-top:14px; display:inline-block; font-weight:700; padding:8px 14px; border-radius:10px; color:#0d1020;
+    background: linear-gradient(90deg, var(--a), var(--b)); }
+  .meta { margin-top:10px; font:12px/1.4 ui-monospace, Consolas, monospace; color:var(--dim); word-break: break-all; }
+  h2 { margin: 40px 0 10px; font-size: 22px; }
+  pre { background:#0a0d1c; border:1px solid var(--line); border-radius:12px; padding:12px 14px; overflow:auto; font:14px/1.5 ui-monospace, Consolas, monospace; }
+  li { margin: 6px 0; }
+  footer { margin-top: 40px; color: var(--dim); font-size: 13px; }
+  @media (prefers-reduced-motion: reduce) { h1 { animation: none; } .card { transition: none; } }
+</style>
+<main>
+  <h1>gHarness 3</h1>
+  <p class="sub">A Terminal App That Puts AI Agents To Work On Your Computer. One File, Nothing To Install. <span id="ver"></span></p>
+  <div class="grid" id="grid"></div>
+
+  <h2>Running It</h2>
+  <ul>
+    <li><b>Windows:</b> put the file in a folder of its own and double-click it. Windows may say it doesn't know the publisher: choose More Info, then Run Anyway.</li>
+    <li><b>Linux:</b> make it runnable, then start it from a terminal:
+      <pre>chmod +x gh3-linux-amd64 && ./gh3-linux-amd64</pre></li>
+    <li><b>Mac:</b> the same in Terminal; the first time, macOS blocks apps it hasn't checked, so clear that once:
+      <pre>chmod +x gh3-darwin-arm64 && xattr -d com.apple.quarantine gh3-darwin-arm64; ./gh3-darwin-arm64</pre></li>
+  </ul>
+  <p>For agents to use the mouse, keyboard and screen: Windows and the Mac need nothing added (a Mac asks once for Accessibility, Automation and Screen Recording permission for the terminal). Linux needs <code>xdotool</code>, <code>wmctrl</code> and a screenshot program such as <code>maim</code> or <code>gnome-screenshot</code> on an X11 desktop; on Wayland, <code>ydotool</code> with its service running; GNOME needs no screenshot program (it asks once to allow screenshots), KDE needs <code>spectacle</code>, Sway and the like <code>grim</code>.</p>
+  <p>It keeps its settings in a file called <code>gh3.json</code> beside itself, so the folder can live on a USB drive. Add your model server or API key with <code>/endpoint</code>.</p>
+
+  <h2>Checking A Download</h2>
+  <p>Each file's SHA-256 is shown on its card. To compare: <code>sha256sum FILE</code> on Linux, <code>shasum -a 256 FILE</code> on a Mac, <code>Get-FileHash FILE</code> in Windows PowerShell.</p>
+  <footer id="foot"></footer>
+</main>
+<script>
+const manifest = {"version":"3.0-draft","commit":"0185fef","built":"2026-12-25 13:22 UTC","files":[{"file":"gh3-windows-amd64.exe","os":"windows","arch":"amd64","size":30841344,"sha256":"661de28f6c85d4afb635838b16c9e3f4aa4b3b04dfb50950e5af89e9fab516ff"},{"file":"gh3-linux-amd64","os":"linux","arch":"amd64","size":30064800,"sha256":"a90e78f989a7805961986070b1e5f1d42ffcdb36bef1e6f2cf5c45d5388378de"},{"file":"gh3-linux-arm64","os":"linux","arch":"arm64","size":28115104,"sha256":"cce2932a2d3ef76de551eff83ab95455b3c7826b4ad5373e6c881ada7e858d22"},{"file":"gh3-darwin-arm64","os":"darwin","arch":"arm64","size":28614786,"sha256":"dac1ddfa1e04c0addf2f0bd4bf577f8c542f746f1329543c125b45a41d0b958c"},{"file":"gh3-darwin-amd64","os":"darwin","arch":"amd64","size":30413328,"sha256":"563ccf9f52c31e6c132df2e31b60d349c20e887343827b5b3257f49ae60e397f"}]};
+const names = { windows: 'Windows', linux: 'Linux', darwin: 'Mac' };
+const cpus = { amd64: 'Intel Or AMD, 64-Bit (x86_64)', arm64: 'ARM, 64-Bit' };
+const macCpus = { amd64: 'Intel', arm64: 'Apple Silicon (M1 And Later)' };
+const ua = navigator.userAgent.toLowerCase();
+const mine = ua.includes('windows') ? 'windows' : ua.includes('mac') ? 'darwin' : ua.includes('linux') ? 'linux' : '';
+const arm = /arm|aarch64/.test(ua);
+const grid = document.getElementById('grid');
+for (const f of manifest.files) {
+  const a = document.createElement('a');
+  a.className = 'card'; a.href = f.file; a.download = f.file;
+  const likely = f.os === mine && (mine === 'darwin' ? f.arch === 'arm64' : (f.arch === 'arm64') === arm);
+  if (likely) a.classList.add('yours');
+  const mb = (f.size / 1048576).toFixed(1);
+  a.innerHTML = `<div class="os">${names[f.os] || f.os}${likely ? '<span class="tag">Likely Yours</span>' : ''}</div>
+    <div class="cpu">${(f.os === 'darwin' ? macCpus : cpus)[f.arch] || f.arch}</div>
+    <span class="get">Download ${mb} MB</span>
+    <div class="meta">${f.file}<br>sha256 ${f.sha256}</div>`;
+  grid.appendChild(a);
+}
+if (manifest.version) document.getElementById('ver').textContent = 'Version ' + manifest.version + '.';
+if (manifest.built) document.getElementById('foot').textContent = 'Built ' + manifest.built + (manifest.commit ? ' from ' + manifest.commit : '') + '.';
+</script>
+</html>
